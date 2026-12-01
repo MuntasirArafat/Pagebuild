@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { formatCompactCount } from "@/lib/achievement-badge";
 import {
   BadgeCheck,
   MapPin,
@@ -255,11 +256,11 @@ export function IosGlassProfileTheme({
                           isUpvoted && "fill-current"
                         )}
                       />
-                      <span className="tabular-nums">{proj.upvotes || 0}</span>
+                      <span className="tabular-nums">{formatCompactCount(proj.upvotes || 0)}</span>
                     </button>
                     {hasUrl && (
                       <span className="font-mono text-xs font-bold text-zinc-900 tabular-nums">
-                        {proj.clicks || 0}
+                        {formatCompactCount(proj.clicks || 0)}
                       </span>
                     )}
                   </div>

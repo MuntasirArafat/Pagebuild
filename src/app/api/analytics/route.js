@@ -3,6 +3,7 @@ import { requireAuthUser } from "@/lib/api-auth";
 import { AnalyticsEvent } from "@/models/AnalyticsEvent";
 import { Project } from "@/models/Project";
 import { Profile } from "@/models/Profile";
+import { formatCompactCount } from "@/lib/achievement-badge";
 
 function inferReferrerType(domain) {
   const lower = (domain || "").toLowerCase();
@@ -201,25 +202,25 @@ export async function GET() {
       {
         id: "views",
         label: "Total views",
-        value: totalViews.toLocaleString(),
+        value: formatCompactCount(totalViews),
         icon: "eye",
       },
       {
         id: "sources",
         label: "Unique sources",
-        value: topReferrers.length.toLocaleString(),
+        value: formatCompactCount(topReferrers.length),
         icon: "source",
       },
       {
         id: "clicks",
         label: "Total clicks",
-        value: effectiveClicks.toLocaleString(),
+        value: formatCompactCount(effectiveClicks),
         icon: "laptop",
       },
       {
         id: "projects",
         label: "Active projects",
-        value: projects.length.toString(),
+        value: formatCompactCount(projects.length),
         icon: "chrome",
       },
     ];

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatCompactCount } from "@/lib/achievement-badge";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
@@ -251,7 +252,7 @@ export default function SocialMediaPage() {
             </div>
             <div className="flex items-center justify-between gap-2.5 sm:justify-end">
               <Badge variant="secondary" className="text-xs font-medium tabular-nums">
-                {item.clicks} clicks
+                {formatCompactCount(item.clicks)} clicks
               </Badge>
               <div className="flex items-center gap-1.5">
                 <a

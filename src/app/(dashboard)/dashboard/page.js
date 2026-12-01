@@ -30,6 +30,7 @@ import {
   buildXShareText,
   buildXShareUrl,
   dataUrlToFile,
+  formatCompactCount,
   renderTrafficAchievementCanvas,
 } from "@/lib/achievement-badge";
 
@@ -323,7 +324,7 @@ export default function DashboardPage() {
             <span>
               Today&apos;s traffic:{" "}
               <span className="font-semibold text-[#818CF8]">
-                {analytics.todayViews || 0}{" "}
+                {formatCompactCount(analytics.todayViews || 0)}{" "}
                 {(analytics.todayViews || 0) === 1 ? "view" : "views"}
               </span>
             </span>
@@ -383,7 +384,7 @@ export default function DashboardPage() {
                 Visits over time
               </h2>
               <span className="rounded-md border border-zinc-800 bg-zinc-950 px-2 py-0.5 text-[11px] font-medium text-zinc-400 tabular-nums">
-                {totalRangeVisits.toLocaleString()} visits
+                {formatCompactCount(totalRangeVisits)} visits
               </span>
             </div>
 
@@ -564,7 +565,7 @@ export default function DashboardPage() {
                   </div>
 
                   <span className="relative z-10 font-semibold text-zinc-100 tabular-nums">
-                    {ref.visits}
+                    {formatCompactCount(ref.visits)}
                   </span>
                 </div>
               );

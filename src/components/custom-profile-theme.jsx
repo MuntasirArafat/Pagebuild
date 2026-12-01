@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore } from "react";
+import { formatCompactCount } from "@/lib/achievement-badge";
 import {
   BadgeCheck,
   MapPin,
@@ -2369,7 +2370,7 @@ export function SectionRenderer({
                               )}
                             />
                             <span className="tabular-nums">
-                              {proj.upvotes || 0}
+                              {formatCompactCount(proj.upvotes || 0)}
                             </span>
                           </button>
                         )
@@ -2383,7 +2384,7 @@ export function SectionRenderer({
                     <div className="flex items-center justify-between text-[11px] text-zinc-400">
                       {section.showStats !== false && hasUrl ? (
                         <span className="font-mono">
-                          {proj.clicks ?? proj.visits ?? 0} visits
+                          {formatCompactCount(proj.clicks ?? proj.visits ?? 0)} visits
                         </span>
                       ) : (
                         <span />

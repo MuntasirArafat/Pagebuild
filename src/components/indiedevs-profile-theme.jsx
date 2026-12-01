@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { formatCompactCount } from "@/lib/achievement-badge";
 import {
   BadgeCheck,
   MapPin,
@@ -508,10 +509,10 @@ export function IndieDevsProfileTheme({
                                   isUpvoted && "fill-emerald-600 text-emerald-600"
                                 )}
                               />
-                              <span className="tabular-nums">{upvoteCount}</span>
+                              <span className="tabular-nums">{formatCompactCount(upvoteCount)}</span>
                             </motion.button>
                             <span className="text-sm font-bold text-zinc-900 tabular-nums">
-                              {visitCount}
+                              {formatCompactCount(visitCount)}
                             </span>
                           </div>
                         </div>

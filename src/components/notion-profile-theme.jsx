@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
+import { formatCompactCount } from "@/lib/achievement-badge";
 import {
   IconArrowUpRight,
   IconBuilding,
@@ -494,11 +495,11 @@ export function NotionProfileTheme({
                           ) : (
                             <IconThumbUp className="h-3 w-3" stroke={1.8} />
                           )}
-                          <span className="tabular-nums">{proj.upvotes || 0}</span>
+                          <span className="tabular-nums">{formatCompactCount(proj.upvotes || 0)}</span>
                         </button>
                         {clickable && (
                           <span className={cn("text-[11px] tabular-nums", mutedCls)}>
-                            {proj.clicks || 0} visits
+                            {formatCompactCount(proj.clicks || 0)} visits
                           </span>
                         )}
                       </div>

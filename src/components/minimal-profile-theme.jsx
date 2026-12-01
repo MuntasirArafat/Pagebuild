@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "motion/react";
+import { formatCompactCount } from "@/lib/achievement-badge";
 import { ArrowUpRight, Sun, Moon, Globe, Mail, ThumbsUp } from "lucide-react";
 import {
   FaGithub,
@@ -255,7 +256,7 @@ export function MinimalProfileTheme({
                             isUpvoted && "fill-current"
                           )}
                         />
-                        <span className="tabular-nums">{proj.upvotes || 0}</span>
+                        <span className="tabular-nums">{formatCompactCount(proj.upvotes || 0)}</span>
                       </button>
                       {hasUrl && (
                         <span
@@ -264,7 +265,7 @@ export function MinimalProfileTheme({
                             darkMode ? "text-zinc-500" : "text-zinc-400"
                           )}
                         >
-                          {proj.clicks || 0} visits
+                          {formatCompactCount(proj.clicks || 0)} visits
                         </span>
                       )}
                     </div>

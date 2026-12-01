@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { formatCompactCount } from "@/lib/achievement-badge";
 import {
   ArrowUpRight,
   BadgeCheck,
@@ -241,7 +242,7 @@ export function SpotlightProfileTheme({
                               isUpvoted && "fill-current"
                             )}
                           />
-                          <span className="tabular-nums">{proj.upvotes || 0}</span>
+                          <span className="tabular-nums">{formatCompactCount(proj.upvotes || 0)}</span>
                         </button>
                         {hasUrl && (
                           <ArrowUpRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-indigo-400" />
@@ -258,7 +259,7 @@ export function SpotlightProfileTheme({
                     </div>
                     {hasUrl && (
                       <span className="font-mono text-[11px] text-zinc-500">
-                        {proj.clicks || 0} visits
+                        {formatCompactCount(proj.clicks || 0)} visits
                       </span>
                     )}
                   </motion.div>

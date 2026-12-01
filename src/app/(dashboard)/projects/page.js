@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { formatCompactCount } from "@/lib/achievement-badge";
 import {
   Plus,
   ThumbsUp,
@@ -601,7 +602,7 @@ export default function ProjectsPage() {
                         : "text-zinc-400"
                     )}
                   />
-                  <span className="tabular-nums">{project.upvotes}</span>
+                  <span className="tabular-nums">{formatCompactCount(project.upvotes)}</span>
                 </button>
 
                 <DropdownMenu>
@@ -691,7 +692,7 @@ export default function ProjectsPage() {
               <div className="flex flex-col">
                 <span className="text-[11px] text-zinc-400">Total clicks:</span>
                 <span className="text-xl font-bold tracking-tight text-zinc-100 tabular-nums">
-                  {project.totalClicks}
+                  {formatCompactCount(project.totalClicks)}
                 </span>
               </div>
 
