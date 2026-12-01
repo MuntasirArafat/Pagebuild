@@ -1,0 +1,18 @@
+<svg width="260" height="64" viewBox="0 0 260 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="skillpageBg" x1="0" y1="0" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181B" />
+      <stop offset="100%" stop-color="#09090B" />
+    </linearGradient>
+    <linearGradient id="skillpageAccent" x1="12" y1="12" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#A5B4FC" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#skillpageBg)" stroke="#27272A" stroke-width="1.5" />
+  <path d="M20 42L44 22" stroke="url(#skillpageAccent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M20 22H33" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M31 42H44" stroke="#818CF8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="76" y="42" fill="#5B5CE6" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="800" letter-spacing="-0.8">Skill</text>
+  <text x="142" y="42" fill="#71717A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="700" letter-spacing="-0.8">page</text>
+</svg>
