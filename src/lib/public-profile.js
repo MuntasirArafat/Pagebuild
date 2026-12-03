@@ -84,6 +84,9 @@ export const getCachedPublicPortfolio = cache(async (rawUsername) => {
 
     const profilePlain = serializeDoc(profile);
     delete profilePlain.pagePasswordHash;
+    if (!profilePlain.avatarUrl && owner.image) {
+      profilePlain.avatarUrl = owner.image;
+    }
 
     return {
       status: "ok",

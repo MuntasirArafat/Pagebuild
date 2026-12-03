@@ -172,6 +172,9 @@ export async function GET(request, { params }) {
 
     const safeProfile = profile.toObject();
     delete safeProfile.pagePasswordHash;
+    if (!safeProfile.avatarUrl && owner.image) {
+      safeProfile.avatarUrl = owner.image;
+    }
 
     return NextResponse.json({
       isOwnerPreview: Boolean(

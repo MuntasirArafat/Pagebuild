@@ -547,6 +547,7 @@ export function LandingPage() {
   const [openFaq, setOpenFaq] = useState(0);
 
   const heroMockupRef = useRef(null);
+  const scrollAnimRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: heroMockupRef,
     offset: ["start end", "end end"],
@@ -570,6 +571,25 @@ export function LandingPage() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const handleNavClick = (e, href) => {
+    if (!href?.startsWith("#")) return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    setMobileOpen(false);
+    scrollAnimRef.current?.stop();
+    const targetTop = Math.max(
+      0,
+      target.getBoundingClientRect().top + window.scrollY - 80
+    );
+    scrollAnimRef.current = animate(window.scrollY, targetTop, {
+      duration: 0.85,
+      ease: EASE,
+      onUpdate: (v) => window.scrollTo(0, v),
+    });
+    window.history.replaceState(null, "", href);
+  };
 
   const handleClaimSubmit = (e) => {
     e.preventDefault();
@@ -605,6 +625,7 @@ export function LandingPage() {
               <a
                 key={l.href}
                 href={l.href}
+                onClick={(e) => handleNavClick(e, l.href)}
                 className="rounded-full px-4 py-2 text-sm font-medium text-neutral-200 transition-colors hover:bg-white/5 hover:text-white"
               >
                 {l.label}
@@ -661,7 +682,7 @@ export function LandingPage() {
                 <a
                   key={l.href}
                   href={l.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => handleNavClick(e, l.href)}
                   className="rounded-2xl px-4 py-3 text-sm text-neutral-300 hover:bg-white/5"
                 >
                   {l.label}
@@ -1203,7 +1224,11 @@ export function LandingPage() {
             <ul className="mt-4 flex flex-col gap-3 text-sm text-neutral-500">
               {NAV_LINKS.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="transition hover:text-white">
+                  <a
+                    href={l.href}
+                    onClick={(e) => handleNavClick(e, l.href)}
+                    className="transition hover:text-white"
+                  >
                     {l.label}
                   </a>
                 </li>

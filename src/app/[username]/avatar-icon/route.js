@@ -1,59 +1,7 @@
-import fs from "fs/promises";
-import path from "path";
 import { ImageResponse } from "next/og";
 import { connection } from "next/server";
 import { getCachedPublicPortfolio } from "@/lib/public-profile";
-
-const MIME_BY_EXT = {
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".webp": "image/webp",
-  ".gif": "image/gif",
-};
-
-async function resolveAvatarDataUri(avatarUrl) {
-  const cleanUrl = String(avatarUrl || "").trim();
-  if (!cleanUrl) return null;
-
-  try {
-    if (cleanUrl.startsWith("/")) {
-      const publicDir = path.resolve(process.cwd(), "public");
-      const targetPath = path.resolve(publicDir, cleanUrl.replace(/^\/+/, ""));
-      if (!targetPath.startsWith(publicDir + path.sep)) return null;
-
-      const ext = path.extname(targetPath).toLowerCase();
-      const mime = MIME_BY_EXT[ext];
-      if (!mime) return null;
-
-      const buf = await fs.readFile(targetPath);
-      return `data:${mime};base64,${buf.toString("base64")}`;
-    }
-
-    if (cleanUrl.startsWith("https://")) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 2500);
-      const res = await fetch(cleanUrl, { signal: controller.signal });
-      clearTimeout(timeout);
-      if (!res.ok) return null;
-
-      const contentType = (res.headers.get("content-type") || "")
-        .split(";")[0]
-        .trim()
-        .toLowerCase();
-      if (!contentType.startsWith("image/") || contentType === "image/svg+xml") {
-        return null;
-      }
-      const arr = await res.arrayBuffer();
-      if (arr.byteLength > 5 * 1024 * 1024) return null;
-      return `data:${contentType};base64,${Buffer.from(arr).toString("base64")}`;
-    }
-  } catch {
-    return null;
-  }
-
-  return null;
-}
+import { resolveImageDataUri } from "@/lib/avatar-data-uri";
 
 export async function GET(_request, { params }) {
   await connection();
@@ -67,7 +15,7 @@ export async function GET(_request, { params }) {
   const displayName =
     data?.profile?.displayName || data?.displayName || fallbackName;
   const initials = displayName.slice(0, 2).toUpperCase();
-  const avatarDataUri = await resolveAvatarDataUri(data?.profile?.avatarUrl);
+  const avatarDataUri = await resolveImageDataUri(data?.profile?.avatarUrl, 128);
 
   return new ImageResponse(
     (
@@ -82,10 +30,10 @@ export async function GET(_request, { params }) {
           overflow: "hidden",
           background: avatarDataUri
             ? "transparent"
-            : "linear-gradient(135deg, #5B5CE6, #312E81)",
-          color: "#FFFFFF",
+            : "linear-gradient(135deg, #8CFF2F, #4EA812)",
+          color: "#09090B",
           fontSize: "26px",
-          fontWeight: 700,
+          fontWeight: 800,
           fontFamily: "sans-serif",
         }}
       >

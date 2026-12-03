@@ -38,7 +38,7 @@ export const metadata = {
       {
         url: "/og-preview.jpg",
         width: 1024,
-        height: 562,
+        height: 692,
         alt: "Pagebuild — Portfolio for Tech Professionals",
       },
     ],

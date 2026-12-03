@@ -6,6 +6,7 @@ import { Profile } from "@/models/Profile";
 import { Project } from "@/models/Project";
 import { formatMrrDisplay } from "@/lib/format-mrr";
 import { DEMO_PORTFOLIO } from "@/lib/demo-portfolio";
+import { resolveImageDataUri } from "@/lib/avatar-data-uri";
 
 export const size = {
   width: 1200,
@@ -27,21 +28,25 @@ export default async function OpenGraphImage({ params }) {
   let location = "";
   let mrrText = "";
   let projectCount = 0;
+  let rawAvatarUrl = "";
 
   try {
     await connectDB();
-    const user = await User.findOne({ username: clean }).select("_id name");
+    const user = await User.findOne({ username: clean }).select(
+      "_id name image"
+    );
 
     if (!user && clean === "demo") {
       displayName = DEMO_PORTFOLIO.profile.displayName;
       bio = DEMO_PORTFOLIO.profile.bio;
       location = DEMO_PORTFOLIO.profile.location;
+      rawAvatarUrl = DEMO_PORTFOLIO.profile.avatarUrl || "";
       mrrText = formatMrrDisplay(DEMO_PORTFOLIO.profile.mrr);
       projectCount = DEMO_PORTFOLIO.projects.length;
     } else if (user) {
       const [profile, count] = await Promise.all([
         Profile.findOne({ userId: user._id }).select(
-          "displayName bio location mrr preferences pagePasswordHash"
+          "displayName bio location avatarUrl mrr preferences pagePasswordHash"
         ),
         Project.countDocuments({ userId: user._id }),
       ]);
@@ -49,6 +54,7 @@ export default async function OpenGraphImage({ params }) {
       if (!profile?.pagePasswordHash) {
         projectCount = count;
         displayName = profile?.displayName || user?.name || fallbackName;
+        rawAvatarUrl = profile?.avatarUrl || user?.image || "";
         if (profile?.bio?.trim()) bio = profile.bio.trim();
         if (profile?.location?.trim()) location = profile.location.trim();
         if (profile?.preferences?.showMrr !== false && profile?.mrr) {
@@ -59,6 +65,11 @@ export default async function OpenGraphImage({ params }) {
   } catch {
     // Fallback to generic card if DB is unreachable
   }
+
+  const [avatarDataUri, brandIconUri] = await Promise.all([
+    resolveImageDataUri(rawAvatarUrl, 280),
+    resolveImageDataUri("/brand-icon.png", 72),
+  ]);
 
   const initials = displayName.slice(0, 2).toUpperCase();
 
@@ -73,11 +84,12 @@ export default async function OpenGraphImage({ params }) {
           justifyContent: "space-between",
           padding: "56px 64px",
           background:
-            "radial-gradient(circle at 85% 15%, rgba(91,92,230,0.28), transparent 45%), #09090B",
+            "radial-gradient(circle at 85% 15%, rgba(140,255,47,0.16), transparent 45%), #050505",
           color: "#F4F4F5",
           fontFamily: "sans-serif",
         }}
       >
+        {/* Top bar */}
         <div
           style={{
             display: "flex",
@@ -92,24 +104,40 @@ export default async function OpenGraphImage({ params }) {
               gap: "12px",
               fontSize: "22px",
               fontWeight: 700,
-              color: "#E4E4E7",
+              color: "#FFFFFF",
             }}
           >
-            <div
-              style={{
-                width: "36px",
-                height: "36px",
-                borderRadius: "8px",
-                background: "#5B5CE6",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "18px",
-                color: "#FFFFFF",
-              }}
-            >
-              P
-            </div>
+            {brandIconUri ? (
+              <img
+                src={brandIconUri}
+                alt="Pagebuild"
+                width={36}
+                height={36}
+                style={{
+                  width: "36px",
+                  height: "36px",
+                  borderRadius: "8px",
+                  objectFit: "cover",
+                }}
+              />
+            ) : (
+              <div
+                style={{
+                  width: "36px",
+                  height: "36px",
+                  borderRadius: "8px",
+                  background: "#8CFF2F",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: "18px",
+                  fontWeight: 800,
+                  color: "#09090B",
+                }}
+              >
+                P
+              </div>
+            )}
             <span>Pagebuild</span>
           </div>
           {mrrText && (
@@ -119,9 +147,9 @@ export default async function OpenGraphImage({ params }) {
                 alignItems: "center",
                 padding: "8px 16px",
                 borderRadius: "999px",
-                border: "1px solid rgba(16,185,129,0.4)",
-                background: "rgba(16,185,129,0.12)",
-                color: "#34D399",
+                border: "1px solid rgba(140,255,47,0.35)",
+                background: "rgba(140,255,47,0.12)",
+                color: "#8CFF2F",
                 fontSize: "20px",
                 fontWeight: 700,
               }}
@@ -131,30 +159,65 @@ export default async function OpenGraphImage({ params }) {
           )}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "32px" }}>
+        {/* User photo + bio */}
+        <div style={{ display: "flex", alignItems: "center", gap: "36px" }}>
           <div
             style={{
-              width: "112px",
-              height: "112px",
+              width: "148px",
+              height: "148px",
               borderRadius: "999px",
-              background: "linear-gradient(135deg, #5B5CE6, #312E81)",
-              border: "3px solid rgba(255,255,255,0.15)",
+              overflow: "hidden",
+              background: avatarDataUri
+                ? "#18181B"
+                : "linear-gradient(135deg, #8CFF2F, #4EA812)",
+              border: "3px solid rgba(255,255,255,0.16)",
+              boxShadow: "0 16px 40px rgba(0,0,0,0.5)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: "40px",
-              fontWeight: 700,
-              color: "#FFFFFF",
+              fontSize: "48px",
+              fontWeight: 800,
+              color: "#09090B",
               flexShrink: 0,
             }}
           >
-            {initials}
+            {avatarDataUri ? (
+              <img
+                src={avatarDataUri}
+                alt={displayName}
+                width={148}
+                height={148}
+                style={{
+                  width: "148px",
+                  height: "148px",
+                  objectFit: "cover",
+                  borderRadius: "999px",
+                }}
+              />
+            ) : (
+              initials
+            )}
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <div style={{ fontSize: "52px", fontWeight: 800, color: "#FFFFFF" }}>
+
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+              maxWidth: "860px",
+            }}
+          >
+            <div
+              style={{
+                fontSize: "52px",
+                fontWeight: 800,
+                color: "#FFFFFF",
+                lineHeight: 1.1,
+              }}
+            >
               {displayName}
             </div>
-            <div style={{ fontSize: "24px", color: "#818CF8", fontWeight: 600 }}>
+            <div style={{ fontSize: "24px", color: "#8CFF2F", fontWeight: 600 }}>
               @{clean}
               {location ? ` · ${location}` : ""}
             </div>
@@ -162,7 +225,7 @@ export default async function OpenGraphImage({ params }) {
               style={{
                 fontSize: "24px",
                 color: "#A1A1AA",
-                maxWidth: "880px",
+                maxWidth: "860px",
                 lineHeight: 1.4,
               }}
             >
@@ -171,12 +234,13 @@ export default async function OpenGraphImage({ params }) {
           </div>
         </div>
 
+        {/* Footer */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid #27272A",
+            borderTop: "1px solid #1F1F23",
             paddingTop: "24px",
             fontSize: "18px",
             color: "#71717A",

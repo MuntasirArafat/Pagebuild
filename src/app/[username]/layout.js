@@ -22,9 +22,7 @@ export async function generateMetadata({ params }) {
     profile?.bio?.trim() ||
     `${displayName}'s developer portfolio, projects, and experience on Pagebuild.`;
 
-  const hasCustomOg =
-    (data?.plan === "pro" || data?.plan === "scale") &&
-    profile?.customOgImageUrl;
+  const hasCustomOg = profile?.customOgImageUrl?.trim();
   const ogImageUrl =
     hasCustomOg || `/${encodeURIComponent(clean)}/opengraph-image`;
   const faviconUrl = `/${encodeURIComponent(clean)}/avatar-icon`;
