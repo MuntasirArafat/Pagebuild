@@ -194,7 +194,7 @@ function LoginForm() {
                   type="checkbox"
                   checked={remember}
                   onChange={(e) => setRemember(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded border-zinc-700 bg-zinc-950 accent-[#5B5CE6]"
+                  className="h-3.5 w-3.5 rounded border-zinc-700 bg-zinc-950 accent-[#8CFF2F]"
                 />
                 <span>Remember me</span>
               </label>

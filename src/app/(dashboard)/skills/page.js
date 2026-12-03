@@ -185,7 +185,7 @@ export default function SkillsPage() {
                 onClick={() => togglePopularSkill(item.name)}
                 className={`inline-flex min-w-0 items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-all sm:justify-start ${
                   active
-                    ? "border-[#5B5CE6]/40 bg-indigo-500/15 text-zinc-100"
+                    ? "border-[#8CFF2F]/40 bg-[#8CFF2F]/15 text-zinc-100"
                     : "border-zinc-800 bg-zinc-900/70 text-zinc-400 hover:bg-zinc-950"
                 }`}
               >
@@ -199,7 +199,7 @@ export default function SkillsPage() {
                   <span className="truncate">{item.name}</span>
                 </span>
                 {active ? (
-                  <Check className="h-3 w-3 shrink-0 text-[#5B5CE6]" />
+                  <Check className="h-3 w-3 shrink-0 text-[#8CFF2F]" />
                 ) : (
                   <Plus className="h-3 w-3 shrink-0 text-zinc-400" />
                 )}
@@ -216,7 +216,7 @@ export default function SkillsPage() {
           />
           <Button
             type="submit"
-            className="w-full shrink-0 gap-1.5 bg-[#5B5CE6] text-white hover:bg-[#4D4ED6] sm:w-auto"
+            className="w-full shrink-0 gap-1.5 bg-[#8CFF2F] font-semibold text-zinc-950 hover:bg-[#7CE822] sm:w-auto"
           >
             <Plus className="h-4 w-4" />
             Add

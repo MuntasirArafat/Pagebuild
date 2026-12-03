@@ -216,7 +216,7 @@ export default function CvPage() {
         <Button
           type="button"
           onClick={openAddDialog}
-          className="h-9 gap-1.5 rounded-md bg-[#5B5CE6] px-3.5 text-xs font-medium text-white shadow-xs hover:bg-[#4D4ED6]"
+          className="h-9 gap-1.5 rounded-md bg-[#8CFF2F] px-3.5 text-xs font-semibold text-zinc-950 shadow-xs hover:bg-[#7CE822]"
         >
           <Plus className="h-3.5 w-3.5" />
           Add Experience
@@ -456,7 +456,7 @@ export default function CvPage() {
               <Button
                 type="submit"
                 disabled={saving}
-                className="bg-[#5B5CE6] text-white hover:bg-[#4D4ED6]"
+                className="bg-[#8CFF2F] font-semibold text-zinc-950 hover:bg-[#7CE822]"
               >
                 {saving
                   ? "Saving..."

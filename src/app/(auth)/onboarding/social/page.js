@@ -191,7 +191,7 @@ export default function OnboardingSocialPage() {
                     onClick={() => setSelectedPlatform(id)}
                     className={`flex items-center justify-center gap-1.5 rounded-md border px-2.5 py-2 text-xs font-medium transition ${
                       active
-                        ? "border-indigo-500/60 bg-indigo-500/15 text-indigo-300"
+                        ? "border-[#8CFF2F]/60 bg-[#8CFF2F]/15 text-[#8CFF2F]"
                         : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"
                     }`}
                   >

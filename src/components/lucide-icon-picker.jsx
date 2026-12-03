@@ -87,9 +87,9 @@ export function LucideIconPickerDialog({
                 title={name}
                 onClick={() => handlePick(name)}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-1 rounded-md border p-2 text-zinc-700 transition-colors hover:border-[#5B5CE6] hover:bg-indigo-50/40 hover:text-[#5B5CE6]",
+                  "flex flex-col items-center justify-center gap-1 rounded-md border p-2 text-zinc-700 transition-colors hover:border-[#8CFF2F] hover:bg-[#8CFF2F]/15 hover:text-zinc-950",
                   isSelected
-                    ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                    ? "border-[#8CFF2F] bg-[#8CFF2F]/25 text-zinc-950"
                     : "border-zinc-200 bg-white"
                 )}
               >

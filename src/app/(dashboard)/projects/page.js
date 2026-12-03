@@ -127,7 +127,7 @@ function ProjectIcon({ type, imageUrl, title }) {
     );
   }
   return (
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#5B5CE6] text-xs font-bold text-white">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#8CFF2F] text-xs font-bold text-zinc-950">
       PR
     </div>
   );
@@ -195,8 +195,8 @@ function ProjectComboChart({ project }) {
           >
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#5B5CE6" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#5B5CE6" stopOpacity="0.02" />
+                <stop offset="0%" stopColor="#8CFF2F" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#8CFF2F" stopOpacity="0.02" />
               </linearGradient>
             </defs>
 
@@ -221,7 +221,7 @@ function ProjectComboChart({ project }) {
               <path
                 d={linePath}
                 fill="none"
-                stroke="#5B5CE6"
+                stroke="#8CFF2F"
                 strokeWidth="1.75"
                 strokeLinecap="round"
               />
@@ -513,7 +513,7 @@ export default function ProjectsPage() {
 
         <Button
           onClick={openCreateDialog}
-          className="h-9 gap-2 rounded-md bg-[#5B5CE6] px-3.5 text-xs font-medium text-white shadow-xs hover:bg-[#4D4ED6]"
+          className="h-9 gap-2 rounded-md bg-[#8CFF2F] px-3.5 text-xs font-semibold text-zinc-950 shadow-xs hover:bg-[#7CE822]"
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Add Project</span>
@@ -749,7 +749,7 @@ export default function ProjectsPage() {
                     className={cn(
                       "rounded-md border py-1.5 text-xs font-medium transition-colors",
                       projectKind === t.id
-                        ? "border-[#5B5CE6] bg-indigo-500/15 text-[#818CF8]"
+                        ? "border-[#8CFF2F] bg-[#8CFF2F]/15 text-[#8CFF2F]"
                         : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:bg-zinc-900"
                     )}
                   >
@@ -848,7 +848,7 @@ export default function ProjectsPage() {
                   className="h-24 w-full rounded-md border border-zinc-800 object-cover"
                 />
               ) : (
-                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-zinc-700 bg-zinc-950/70 py-3 text-xs font-medium text-zinc-400 hover:border-[#5B5CE6] hover:bg-indigo-500/10">
+                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-zinc-700 bg-zinc-950/70 py-3 text-xs font-medium text-zinc-400 hover:border-[#8CFF2F] hover:bg-[#8CFF2F]/10">
                   <ImagePlus className="h-4 w-4 text-zinc-400" />
                   <span>Upload Cover Image</span>
                   <input
@@ -898,7 +898,7 @@ export default function ProjectsPage() {
                 className={cn(
                   "flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors",
                   isFeatured
-                    ? "border-[#5B5CE6] bg-[#5B5CE6] text-white"
+                    ? "border-[#8CFF2F] bg-[#8CFF2F] text-zinc-950"
                     : "border-zinc-700 bg-zinc-900"
                 )}
               >
@@ -915,7 +915,7 @@ export default function ProjectsPage() {
               </Button>
               <Button
                 type="submit"
-                className="bg-[#5B5CE6] text-white hover:bg-[#4D4ED6]"
+                className="bg-[#8CFF2F] font-semibold text-zinc-950 hover:bg-[#7CE822]"
               >
                 {editingProject ? "Save Changes" : "Create Project"}
               </Button>

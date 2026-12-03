@@ -442,14 +442,14 @@ export default function ProfileSettingsPage() {
               rows={3}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-200 focus:border-[#5B5CE6] focus:outline-none"
+              className="w-full rounded-md border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-200 focus:border-[#8CFF2F] focus:outline-none"
             />
           </div>
 
           <div className="flex justify-end pt-1">
             <Button
               type="submit"
-              className="gap-1.5 bg-[#5B5CE6] text-white hover:bg-[#4D4ED6]"
+              className="gap-1.5 bg-[#8CFF2F] font-semibold text-zinc-950 hover:bg-[#7CE822]"
             >
               {saved ? (
                 <>
@@ -525,13 +525,13 @@ export default function ProfileSettingsPage() {
                 }}
                 className={cn(
                   "flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors",
-                  enabled ? "bg-[#5B5CE6]" : "bg-zinc-700"
+                  enabled ? "bg-[#8CFF2F]" : "bg-zinc-700"
                 )}
               >
                 <span
                   className={cn(
-                    "h-4 w-4 rounded-full bg-white transition-transform",
-                    enabled && "translate-x-4"
+                    "h-4 w-4 rounded-full transition-transform",
+                    enabled ? "translate-x-4 bg-zinc-950" : "bg-white"
                   )}
                 />
               </button>
@@ -579,7 +579,7 @@ export default function ProfileSettingsPage() {
                     toast.error("Failed to update portfolio password.");
                   }
                 }}
-                className="h-8 bg-[#5B5CE6] px-3 text-xs text-white hover:bg-[#4D4ED6]"
+                className="h-8 bg-[#8CFF2F] px-3 text-xs font-semibold text-zinc-950 hover:bg-[#7CE822]"
               >
                 Save
               </Button>

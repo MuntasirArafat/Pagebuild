@@ -226,7 +226,7 @@ export function AppShell({ children }) {
               className={cn(
                 "flex flex-col items-center justify-center gap-0.5 rounded-md px-2.5 py-1 text-[10px] font-medium transition-colors",
                 active
-                  ? "text-[#818CF8]"
+                  ? "text-[#8CFF2F]"
                   : "text-zinc-400 hover:text-zinc-100"
               )}
             >
@@ -234,7 +234,7 @@ export function AppShell({ children }) {
                 size={18}
                 stroke={1.8}
                 className={cn(
-                  active ? "text-[#818CF8]" : "text-zinc-400"
+                  active ? "text-[#8CFF2F]" : "text-zinc-400"
                 )}
               />
               <span>{item.label}</span>

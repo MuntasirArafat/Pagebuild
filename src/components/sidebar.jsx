@@ -325,7 +325,7 @@ export function Sidebar({
                   {!collapsed && <span>{item.label}</span>}
                 </span>
                 {!collapsed && (
-                  <span className="rounded-full border border-[#5B5CE6]/30 bg-[#5B5CE6]/15 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#818CF8]">
+                  <span className="rounded-full border border-[#8CFF2F]/30 bg-[#8CFF2F]/15 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#8CFF2F]">
                     New
                   </span>
                 )}
@@ -345,7 +345,7 @@ export function Sidebar({
             collapsed && "justify-center border-transparent bg-transparent p-1.5 hover:border-transparent"
           )}
         >
-          <div className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded bg-gradient-to-br from-[#5B5CE6]/30 via-zinc-800 to-zinc-900 text-xs font-semibold text-white ring-1 ring-white/10">
+          <div className="relative flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded bg-gradient-to-br from-[#8CFF2F]/30 via-zinc-800 to-zinc-900 text-xs font-semibold text-white ring-1 ring-white/10">
             {userImage ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img

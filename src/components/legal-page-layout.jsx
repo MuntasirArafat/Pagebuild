@@ -4,7 +4,6 @@ import { PagebuildWordmark } from "@/components/jingle-icons";
 const LEGAL_LINKS = [
   { href: "/page/privacy", label: "Privacy Policy" },
   { href: "/page/terms", label: "Terms of Service" },
-  { href: "/page/refund", label: "Refund Policy" },
 ];
 
 export function LegalPageLayout({

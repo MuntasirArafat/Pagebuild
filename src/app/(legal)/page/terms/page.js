@@ -68,10 +68,10 @@ export default function TermsOfServicePage() {
         <p>
           Questions regarding these Terms can be sent to{" "}
           <a
-            href="mailto:support@pagebuild.me"
+            href="mailto:support@pagebuild.org"
             className="text-white underline hover:text-neutral-300"
           >
-            support@pagebuild.me
+            support@pagebuild.org
           </a>
           .
         </p>

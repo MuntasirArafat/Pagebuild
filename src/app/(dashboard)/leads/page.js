@@ -221,7 +221,7 @@ export default function LeadsPage() {
           type="button"
           onClick={handleExportCsv}
           disabled={exporting || pagination.totalLeads === 0}
-          className="h-9 gap-1.5 bg-[#5B5CE6] text-xs font-semibold text-white hover:bg-[#4D4ED6] disabled:opacity-50"
+          className="h-9 gap-1.5 bg-[#8CFF2F] text-xs font-semibold text-zinc-950 hover:bg-[#7CE822] disabled:opacity-50"
         >
           <Download className="h-3.5 w-3.5" />
           <span>{exporting ? "Exporting..." : "Export CSV"}</span>
@@ -390,7 +390,7 @@ export default function LeadsPage() {
                   className={cn(
                     "flex h-7 min-w-7 items-center justify-center rounded-md border px-2 text-xs font-medium transition-colors tabular-nums",
                     num === pagination.page
-                      ? "border-[#5B5CE6] bg-[#5B5CE6] text-white"
+                      ? "border-[#8CFF2F] bg-[#8CFF2F] font-semibold text-zinc-950"
                       : "border-zinc-800 bg-zinc-950 text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
                   )}
                 >

@@ -323,7 +323,7 @@ export default function DashboardPage() {
             <span className="shrink-0">🏆</span>
             <span>
               Today&apos;s traffic:{" "}
-              <span className="font-semibold text-[#818CF8]">
+              <span className="font-semibold text-[#8CFF2F]">
                 {formatCompactCount(analytics.todayViews || 0)}{" "}
                 {(analytics.todayViews || 0) === 1 ? "view" : "views"}
               </span>
@@ -399,7 +399,7 @@ export default function DashboardPage() {
                     className={cn(
                       "rounded-md px-2.5 py-1 text-[11px] font-semibold transition-all",
                       active
-                        ? "bg-[#5B5CE6] text-white shadow-xs"
+                        ? "bg-[#8CFF2F] text-zinc-950 shadow-xs"
                         : "text-zinc-400 hover:text-zinc-100"
                     )}
                   >
@@ -459,7 +459,7 @@ export default function DashboardPage() {
                                 height: `${barHeightPx}px`,
                                 background:
                                   bar.value > 0
-                                    ? "linear-gradient(to top, #5B5CE6, #818CF8)"
+                                    ? "linear-gradient(to top, #5AD414, #8CFF2F)"
                                     : "rgba(39, 39, 42, 0.7)",
                               }}
                               className="w-full rounded-t-[4px] transition-all duration-150 group-hover:brightness-110"

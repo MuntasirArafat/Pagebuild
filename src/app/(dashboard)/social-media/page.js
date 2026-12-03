@@ -35,7 +35,7 @@ const POPULAR_SOCIALS = [
   { platform: "Dribbble", Icon: FaDribbble, color: "#EA4C89", placeholder: "dribbble.com/username" },
   { platform: "Threads", Icon: FaThreads, color: "#09090B", placeholder: "@username" },
   { platform: "Reddit", Icon: FaRedditAlien, color: "#FF4500", placeholder: "u/username" },
-  { platform: "Email", Icon: Mail, color: "#5B5CE6", placeholder: "you@example.com" },
+  { platform: "Email", Icon: Mail, color: "#27272A", placeholder: "you@example.com" },
 ];
 
 function SocialBrandBadge({ platform }) {
@@ -167,7 +167,7 @@ export default function SocialMediaPage() {
                 }}
                 className={`inline-flex min-w-0 items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-all sm:justify-start ${
                   isSelected
-                    ? "border-[#5B5CE6] bg-indigo-500/15 text-zinc-100 ring-2 ring-[#5B5CE6]/20"
+                    ? "border-[#8CFF2F] bg-[#8CFF2F]/15 text-zinc-100 ring-2 ring-[#8CFF2F]/20"
                     : "border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:bg-zinc-950"
                 }`}
               >
@@ -207,7 +207,7 @@ export default function SocialMediaPage() {
           />
           <Button
             type="submit"
-            className="w-full shrink-0 gap-1.5 bg-[#5B5CE6] text-white hover:bg-[#4D4ED6] sm:w-auto"
+            className="w-full shrink-0 gap-1.5 bg-[#8CFF2F] font-semibold text-zinc-950 hover:bg-[#7CE822] sm:w-auto"
           >
             <Plus className="h-4 w-4" />
             Add Link

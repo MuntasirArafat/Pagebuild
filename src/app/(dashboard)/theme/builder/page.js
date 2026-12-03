@@ -952,7 +952,7 @@ export default function VisualPageBuilder() {
             className={cn(
               "hidden h-8 items-center gap-1 rounded-md border px-2.5 text-xs font-medium transition-colors sm:inline-flex",
               canvasPreviewMode
-                ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                 : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50"
             )}
           >
@@ -1003,7 +1003,7 @@ export default function VisualPageBuilder() {
             size="sm"
             disabled={publishing}
             onClick={handlePublish}
-            className="h-8 gap-1.5 rounded-md bg-[#5B5CE6] px-3.5 text-xs font-medium text-white hover:bg-[#4D4ED6]"
+            className="h-8 gap-1.5 rounded-md bg-[#8CFF2F] px-3.5 text-xs font-semibold text-zinc-950 hover:bg-[#7CE822]"
           >
             {publishing ? (
               <>
@@ -1065,7 +1065,7 @@ export default function VisualPageBuilder() {
                     className={cn(
                       "rounded-md px-2 py-1 transition-colors",
                       inspectorMode === m.id
-                        ? "bg-white text-[#5B5CE6] shadow-2xs"
+                        ? "bg-white font-semibold text-zinc-950 shadow-2xs"
                         : "text-zinc-500 hover:text-zinc-900"
                     )}
                   >
@@ -1077,14 +1077,14 @@ export default function VisualPageBuilder() {
 
             {/* Parent Grid Breadcrumb when a nested child is selected */}
             {inspectorMode === "element" && parentGrid && (
-              <div className="flex items-center justify-between border-b border-zinc-100 bg-indigo-50/50 px-3 py-1.5 text-[11px]">
+              <div className="flex items-center justify-between border-b border-zinc-100 bg-[#8CFF2F]/15 px-3 py-1.5 text-[11px]">
                 <span className="truncate font-medium text-zinc-600">
                   Inside Grid · Col {(parentColIdx ?? 0) + 1}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedId(parentGrid.id)}
-                  className="shrink-0 font-semibold text-[#5B5CE6] hover:underline"
+                  className="shrink-0 font-semibold text-zinc-950 underline decoration-[#8CFF2F] decoration-2 underline-offset-2"
                 >
                   Select Grid
                 </button>
@@ -1115,7 +1115,7 @@ export default function VisualPageBuilder() {
                         className={cn(
                           "flex cursor-pointer items-center justify-between gap-1.5 rounded-md px-2 py-1.5 transition-colors",
                           active
-                            ? "bg-[#5B5CE6] text-white"
+                            ? "bg-[#8CFF2F] font-semibold text-zinc-950"
                             : "hover:bg-white text-zinc-700"
                         )}
                       >
@@ -1182,7 +1182,7 @@ export default function VisualPageBuilder() {
                                   className={cn(
                                     "flex items-center justify-between rounded-md px-2 py-1 text-left text-[11px]",
                                     selectedSection?.id === child.id
-                                      ? "bg-indigo-50 font-semibold text-[#5B5CE6]"
+                                      ? "bg-[#8CFF2F]/25 font-semibold text-zinc-950"
                                       : "text-zinc-600 hover:bg-white"
                                   )}
                                 >
@@ -1221,7 +1221,7 @@ export default function VisualPageBuilder() {
                           className={cn(
                             "rounded-md border py-1.5 text-xs font-medium transition-colors",
                             current === f.id
-                              ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                              ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                               : "border-zinc-200 text-zinc-600 hover:bg-zinc-50"
                           )}
                         >
@@ -1249,7 +1249,7 @@ export default function VisualPageBuilder() {
                         className={cn(
                           "rounded-md border py-1.5 text-xs font-medium",
                           builderState.surface === s.id
-                            ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                            ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                             : "border-zinc-200 text-zinc-600 hover:bg-zinc-50"
                         )}
                       >
@@ -1280,7 +1280,7 @@ export default function VisualPageBuilder() {
                         maxContainerWidth: Number(e.target.value),
                       })
                     }
-                    className="accent-[#5B5CE6]"
+                    className="accent-[#8CFF2F]"
                   />
                 </div>
 
@@ -1332,7 +1332,7 @@ export default function VisualPageBuilder() {
                           className={cn(
                             "h-6 w-6 rounded-md border",
                             builderState.pageBgColor === hex
-                              ? "border-[#5B5CE6] ring-2 ring-[#5B5CE6]/30"
+                              ? "border-[#8CFF2F] ring-2 ring-[#8CFF2F]/40"
                               : "border-zinc-300"
                           )}
                           style={{ backgroundColor: hex }}
@@ -1424,7 +1424,7 @@ export default function VisualPageBuilder() {
                       className={cn(
                         "border-b-2 py-2.5 capitalize transition-colors",
                         inspectorTab === tab
-                          ? "border-[#5B5CE6] text-[#5B5CE6]"
+                          ? "border-[#8CFF2F] font-semibold text-zinc-950"
                           : "border-transparent text-zinc-500 hover:text-zinc-800"
                       )}
                     >
@@ -1460,7 +1460,7 @@ export default function VisualPageBuilder() {
                                     className={cn(
                                       "rounded-md border py-1.5 text-xs font-semibold transition-colors",
                                       (selectedSection.columns || 2) === num
-                                        ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                                        ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                                         : "border-zinc-200 text-zinc-600 hover:bg-zinc-50"
                                     )}
                                   >
@@ -1486,7 +1486,7 @@ export default function VisualPageBuilder() {
                                         ),
                                       })
                                     }
-                                    className="text-[11px] font-medium text-[#5B5CE6] hover:underline"
+                                    className="text-[11px] font-semibold text-zinc-950 underline decoration-[#8CFF2F] decoration-2 underline-offset-2"
                                   >
                                     Equal
                                   </button>
@@ -1514,7 +1514,7 @@ export default function VisualPageBuilder() {
                                             colWidths: preset.widths,
                                           })
                                         }
-                                        className="rounded-md border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-600 hover:border-[#5B5CE6] hover:text-[#5B5CE6]"
+                                        className="rounded-md border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-600 hover:border-[#8CFF2F] hover:bg-[#8CFF2F]/15 hover:text-zinc-950"
                                       >
                                         {preset.label}
                                       </button>
@@ -1548,7 +1548,7 @@ export default function VisualPageBuilder() {
                                     gridGap: Number(e.target.value),
                                   })
                                 }
-                                className="accent-[#5B5CE6]"
+                                className="accent-[#8CFF2F]"
                               />
                             </div>
 
@@ -1642,7 +1642,7 @@ export default function VisualPageBuilder() {
                                       "rounded-md border py-1 text-[11px] font-medium",
                                       (selectedSection.aspectRatio || "16:9") ===
                                         ratio
-                                        ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                                        ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                                         : "border-zinc-200 text-zinc-600 hover:bg-zinc-50"
                                     )}
                                   >
@@ -1672,7 +1672,7 @@ export default function VisualPageBuilder() {
                                     <span
                                       className={cn(
                                         "flex h-4 w-7 items-center rounded-full p-0.5 transition-colors",
-                                        on ? "bg-[#5B5CE6]" : "bg-zinc-300"
+                                        on ? "bg-[#8CFF2F]" : "bg-zinc-300"
                                       )}
                                     >
                                       <span
@@ -1962,7 +1962,7 @@ export default function VisualPageBuilder() {
                                     embedHeight: Number(e.target.value),
                                   })
                                 }
-                                className="accent-[#5B5CE6]"
+                                className="accent-[#8CFF2F]"
                               />
                             </div>
                           </>
@@ -1991,7 +1991,7 @@ export default function VisualPageBuilder() {
                                     className={cn(
                                       "rounded-md border py-1.5 text-xs font-medium transition-colors",
                                       current === v.id
-                                        ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                                        ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                                         : "border-zinc-200 text-zinc-600 hover:bg-zinc-50"
                                     )}
                                   >
@@ -2016,7 +2016,7 @@ export default function VisualPageBuilder() {
                                 updateSelected({ customHtml: e.target.value })
                               }
                               placeholder="<div>Your custom HTML...</div>"
-                              className="w-full rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-2 font-mono text-[11px] text-zinc-800 focus:border-[#5B5CE6] focus:bg-white focus:outline-none"
+                              className="w-full rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-2 font-mono text-[11px] text-zinc-800 focus:border-[#8CFF2F] focus:bg-white focus:outline-none"
                             />
                           </div>
                         )}
@@ -2044,7 +2044,7 @@ export default function VisualPageBuilder() {
                                       "rounded-md border py-1.5 text-xs font-medium",
                                       (selectedSection.heroLayout || "card") ===
                                         l.id
-                                        ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                                        ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                                         : "border-zinc-200 text-zinc-600 hover:bg-zinc-50"
                                     )}
                                   >
@@ -2084,7 +2084,7 @@ export default function VisualPageBuilder() {
                                 onChange={(e) =>
                                   updateSelected({ subtitle: e.target.value })
                                 }
-                                className="w-full rounded-md border border-zinc-200 px-2.5 py-1.5 text-xs focus:border-[#5B5CE6] focus:outline-none"
+                                className="w-full rounded-md border border-zinc-200 px-2.5 py-1.5 text-xs focus:border-[#8CFF2F] focus:outline-none"
                               />
                             </div>
 
@@ -2107,7 +2107,7 @@ export default function VisualPageBuilder() {
                                   <span
                                     className={cn(
                                       "flex h-4 w-7 items-center rounded-full p-0.5 transition-colors",
-                                      on ? "bg-[#5B5CE6]" : "bg-zinc-300"
+                                      on ? "bg-[#8CFF2F]" : "bg-zinc-300"
                                     )}
                                   >
                                     <span
@@ -2218,7 +2218,7 @@ export default function VisualPageBuilder() {
                               onChange={(e) =>
                                 updateSelected({ subtitle: e.target.value })
                               }
-                              className="w-full rounded-md border border-zinc-200 px-2.5 py-1.5 text-xs focus:border-[#5B5CE6] focus:outline-none"
+                              className="w-full rounded-md border border-zinc-200 px-2.5 py-1.5 text-xs focus:border-[#8CFF2F] focus:outline-none"
                             />
                           </div>
                         )}
@@ -2317,7 +2317,7 @@ export default function VisualPageBuilder() {
                                 className={cn(
                                   "flex h-4 w-7 items-center rounded-full p-0.5 transition-colors",
                                   selectedSection.fullWidth
-                                    ? "bg-[#5B5CE6]"
+                                    ? "bg-[#8CFF2F]"
                                     : "bg-zinc-300"
                                 )}
                               >
@@ -2355,7 +2355,7 @@ export default function VisualPageBuilder() {
                                           ? "ArrowRight"
                                           : "Sparkles"
                                     }
-                                    className="h-3.5 w-3.5 text-[#5B5CE6]"
+                                    className="h-3.5 w-3.5 text-zinc-900"
                                   />
                                   <span>
                                     {selectedSection.buttonIcon === "none"
@@ -2366,7 +2366,7 @@ export default function VisualPageBuilder() {
                                           : "Sparkles")}
                                   </span>
                                 </span>
-                                <span className="text-[11px] font-medium text-[#5B5CE6]">
+                                <span className="text-[11px] font-semibold text-zinc-950">
                                   Choose
                                 </span>
                               </button>
@@ -2389,7 +2389,7 @@ export default function VisualPageBuilder() {
                                         "rounded-md border py-1 text-[11px] font-medium",
                                         (selectedSection.iconPosition ||
                                           "right") === pos.id
-                                          ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                                          ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                                           : "border-zinc-200 text-zinc-600 hover:bg-zinc-50"
                                       )}
                                     >
@@ -2468,7 +2468,7 @@ export default function VisualPageBuilder() {
                                   spacerHeight: Number(e.target.value),
                                 })
                               }
-                              className="accent-[#5B5CE6]"
+                              className="accent-[#8CFF2F]"
                             />
                           </div>
                         )}
@@ -2632,7 +2632,7 @@ export default function VisualPageBuilder() {
                                   ],
                                 });
                               }}
-                              className="inline-flex items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-[11px] font-medium text-zinc-600 hover:border-[#5B5CE6] hover:text-[#5B5CE6]"
+                              className="inline-flex items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-[11px] font-medium text-zinc-600 hover:border-[#8CFF2F] hover:bg-[#8CFF2F]/15 hover:text-zinc-950"
                             >
                               <Plus className="h-3 w-3" />
                               <span>Add Item</span>
@@ -2714,7 +2714,7 @@ export default function VisualPageBuilder() {
                                   ],
                                 });
                               }}
-                              className="inline-flex items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-[11px] font-medium text-zinc-600 hover:border-[#5B5CE6] hover:text-[#5B5CE6]"
+                              className="inline-flex items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-[11px] font-medium text-zinc-600 hover:border-[#8CFF2F] hover:bg-[#8CFF2F]/15 hover:text-zinc-950"
                             >
                               <Plus className="h-3 w-3" />
                               <span>Add Metric</span>
@@ -2789,7 +2789,7 @@ export default function VisualPageBuilder() {
                                     );
                                     updateSelected({ tabItems: next });
                                   }}
-                                  className="w-full rounded-md border border-zinc-200 px-2 py-1 text-xs focus:border-[#5B5CE6] focus:outline-none"
+                                  className="w-full rounded-md border border-zinc-200 px-2 py-1 text-xs focus:border-[#8CFF2F] focus:outline-none"
                                 />
                               </div>
                             ))}
@@ -2814,7 +2814,7 @@ export default function VisualPageBuilder() {
                                   ],
                                 });
                               }}
-                              className="inline-flex items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-[11px] font-medium text-zinc-600 hover:border-[#5B5CE6] hover:text-[#5B5CE6]"
+                              className="inline-flex items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-[11px] font-medium text-zinc-600 hover:border-[#8CFF2F] hover:bg-[#8CFF2F]/15 hover:text-zinc-950"
                             >
                               <Plus className="h-3 w-3" />
                               <span>Add Tab</span>
@@ -2890,7 +2890,7 @@ export default function VisualPageBuilder() {
                                     );
                                     updateSelected({ faqItems: next });
                                   }}
-                                  className="w-full rounded-md border border-zinc-200 px-2 py-1 text-xs focus:border-[#5B5CE6] focus:outline-none"
+                                  className="w-full rounded-md border border-zinc-200 px-2 py-1 text-xs focus:border-[#8CFF2F] focus:outline-none"
                                 />
                               </div>
                             ))}
@@ -2909,7 +2909,7 @@ export default function VisualPageBuilder() {
                                   ],
                                 });
                               }}
-                              className="inline-flex items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-[11px] font-medium text-zinc-600 hover:border-[#5B5CE6] hover:text-[#5B5CE6]"
+                              className="inline-flex items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-[11px] font-medium text-zinc-600 hover:border-[#8CFF2F] hover:bg-[#8CFF2F]/15 hover:text-zinc-950"
                             >
                               <Plus className="h-3 w-3" />
                               <span>Add Question</span>
@@ -2959,7 +2959,7 @@ export default function VisualPageBuilder() {
                                       })
                                     }
                                     title="Pick icon"
-                                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-200 text-[#5B5CE6] hover:bg-indigo-50"
+                                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-200 text-zinc-900 hover:bg-[#8CFF2F]/20"
                                   >
                                     <DynamicLucideIcon
                                       name={feat.icon || "Sparkles"}
@@ -3003,7 +3003,7 @@ export default function VisualPageBuilder() {
                                     );
                                     updateSelected({ featureItems: next });
                                   }}
-                                  className="w-full rounded-md border border-zinc-200 px-2 py-1 text-xs focus:border-[#5B5CE6] focus:outline-none"
+                                  className="w-full rounded-md border border-zinc-200 px-2 py-1 text-xs focus:border-[#8CFF2F] focus:outline-none"
                                 />
                               </div>
                             ))}
@@ -3023,7 +3023,7 @@ export default function VisualPageBuilder() {
                                   ],
                                 });
                               }}
-                              className="inline-flex items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-[11px] font-medium text-zinc-600 hover:border-[#5B5CE6] hover:text-[#5B5CE6]"
+                              className="inline-flex items-center justify-center gap-1 rounded-md border border-dashed border-zinc-300 py-1.5 text-[11px] font-medium text-zinc-600 hover:border-[#8CFF2F] hover:bg-[#8CFF2F]/15 hover:text-zinc-950"
                             >
                               <Plus className="h-3 w-3" />
                               <span>Add Card</span>
@@ -3109,7 +3109,7 @@ export default function VisualPageBuilder() {
                                 className={cn(
                                   "flex h-4 w-7 items-center rounded-full p-0.5 transition-colors",
                                   selectedSection.showStars !== false
-                                    ? "bg-[#5B5CE6]"
+                                    ? "bg-[#8CFF2F]"
                                     : "bg-zinc-300"
                                 )}
                               >
@@ -3270,7 +3270,7 @@ export default function VisualPageBuilder() {
                                   className={cn(
                                     "rounded-md border py-1.5 text-xs font-medium transition-colors",
                                     current === st.id
-                                      ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                                      ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                                       : "border-zinc-200 text-zinc-600 hover:bg-zinc-50"
                                   )}
                                 >
@@ -3300,7 +3300,7 @@ export default function VisualPageBuilder() {
                                   "rounded-md border py-1.5 text-xs font-medium",
                                   (selectedSection.contentWidth || "boxed") ===
                                     cw.id
-                                    ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                                    ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                                     : "border-zinc-200 text-zinc-600 hover:bg-zinc-50"
                                 )}
                               >
@@ -3327,7 +3327,7 @@ export default function VisualPageBuilder() {
                                   className={cn(
                                     "rounded-md border py-1.5 text-xs font-medium transition-colors",
                                     current === rad
-                                      ? "border-[#5B5CE6] bg-indigo-50 text-[#5B5CE6]"
+                                      ? "border-[#8CFF2F] bg-[#8CFF2F]/25 font-medium text-zinc-950"
                                       : "border-zinc-200 text-zinc-600 hover:bg-zinc-50"
                                   )}
                                 >
@@ -3392,7 +3392,7 @@ export default function VisualPageBuilder() {
                                   className={cn(
                                     "h-6 w-6 rounded-md border",
                                     selectedSection.bgColor === hex
-                                      ? "border-[#5B5CE6] ring-2 ring-[#5B5CE6]/30"
+                                      ? "border-[#8CFF2F] ring-2 ring-[#8CFF2F]/40"
                                       : "border-zinc-300"
                                   )}
                                   style={{ backgroundColor: hex }}
@@ -3433,7 +3433,7 @@ export default function VisualPageBuilder() {
                             <div className="flex flex-wrap gap-1.5">
                               {[
                                 "#18181b",
-                                "#5B5CE6",
+                                "#8CFF2F",
                                 "#059669",
                                 "#2563eb",
                                 "#ffffff",
@@ -3447,7 +3447,7 @@ export default function VisualPageBuilder() {
                                   className={cn(
                                     "h-6 w-6 rounded-md border",
                                     selectedSection.textColor === hex
-                                      ? "border-[#5B5CE6] ring-2 ring-[#5B5CE6]/30"
+                                      ? "border-[#8CFF2F] ring-2 ring-[#8CFF2F]/40"
                                       : "border-zinc-300"
                                   )}
                                   style={{ backgroundColor: hex }}
@@ -3514,7 +3514,7 @@ export default function VisualPageBuilder() {
                                   paddingTop: Number(e.target.value),
                                 })
                               }
-                              className="accent-[#5B5CE6]"
+                              className="accent-[#8CFF2F]"
                             />
                           </div>
                           <div className="flex flex-col gap-1">
@@ -3534,7 +3534,7 @@ export default function VisualPageBuilder() {
                                   paddingBottom: Number(e.target.value),
                                 })
                               }
-                              className="accent-[#5B5CE6]"
+                              className="accent-[#8CFF2F]"
                             />
                           </div>
                           <div className="flex flex-col gap-1">
@@ -3552,7 +3552,7 @@ export default function VisualPageBuilder() {
                                   paddingX: Number(e.target.value),
                                 })
                               }
-                              className="accent-[#5B5CE6]"
+                              className="accent-[#8CFF2F]"
                             />
                           </div>
                         </div>
@@ -3580,7 +3580,7 @@ export default function VisualPageBuilder() {
                                 <span
                                   className={cn(
                                     "flex h-4 w-7 items-center rounded-full p-0.5 transition-colors",
-                                    checked ? "bg-[#5B5CE6]" : "bg-zinc-300"
+                                    checked ? "bg-[#8CFF2F]" : "bg-zinc-300"
                                   )}
                                 >
                                   <span
@@ -3602,13 +3602,13 @@ export default function VisualPageBuilder() {
                           <textarea
                             rows={5}
                             placeholder={
-                              "border: 1px solid #5B5CE6;\nborder-radius: 12px;\nbox-shadow: 0 8px 24px rgba(0,0,0,0.06);"
+                              "border: 1px solid #8CFF2F;\nborder-radius: 12px;\nbox-shadow: 0 8px 24px rgba(0,0,0,0.06);"
                             }
                             value={selectedSection.customCss || ""}
                             onChange={(e) =>
                               updateSelected({ customCss: e.target.value })
                             }
-                            className="w-full rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-2 font-mono text-[11px] text-zinc-800 focus:border-[#5B5CE6] focus:bg-white focus:outline-none"
+                            className="w-full rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-2 font-mono text-[11px] text-zinc-800 focus:border-[#8CFF2F] focus:bg-white focus:outline-none"
                           />
                           <span className="text-[10px] text-zinc-400">
                             Apply inline CSS properties directly to this block.
@@ -3696,11 +3696,11 @@ export default function VisualPageBuilder() {
                       "group relative rounded-xl transition-all",
                       !canvasPreviewMode &&
                         (isSelected
-                          ? "ring-2 ring-[#5B5CE6]"
-                          : "hover:ring-1 hover:ring-[#5B5CE6]/40"),
+                          ? "ring-2 ring-[#8CFF2F]"
+                          : "hover:ring-1 hover:ring-[#8CFF2F]/50"),
                       !canvasPreviewMode &&
                         dragOverIndex === idx &&
-                        "border-t-2 border-t-[#5B5CE6]",
+                        "border-t-2 border-t-[#8CFF2F]",
                       !canvasPreviewMode && hiddenHere && "opacity-45"
                     )}
                   >
@@ -3770,7 +3770,7 @@ export default function VisualPageBuilder() {
                           }}
                           aria-label="Duplicate section"
                           title="Duplicate"
-                          className="p-1 hover:text-[#5B5CE6]"
+                          className="p-1 hover:text-zinc-950"
                         >
                           <Copy className="h-3 w-3" />
                         </button>
@@ -3835,7 +3835,7 @@ export default function VisualPageBuilder() {
                   className={cn(
                     "mt-2 flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed py-8 transition-colors",
                     dropActive
-                      ? "border-[#5B5CE6] bg-indigo-50/50"
+                      ? "border-[#8CFF2F] bg-[#8CFF2F]/15"
                       : isDark
                         ? "border-zinc-800 bg-zinc-900/40"
                         : "border-zinc-300 bg-zinc-50/60"
@@ -3854,7 +3854,7 @@ export default function VisualPageBuilder() {
                         )
                       }
                       title="Quick add 2-column Grid"
-                      className="flex h-8 w-8 items-center justify-center rounded-full bg-[#5B5CE6] text-white shadow-xs hover:bg-[#4D4ED6]"
+                      className="flex h-8 w-8 items-center justify-center rounded-full bg-[#8CFF2F] text-zinc-950 shadow-xs hover:bg-[#7CE822]"
                       aria-label="Add widget"
                     >
                       <Plus className="h-4 w-4" />
@@ -3891,7 +3891,7 @@ export default function VisualPageBuilder() {
                 className={cn(
                   "border-b-2 py-2.5 capitalize transition-colors",
                   paletteTab === tab
-                    ? "border-[#5B5CE6] text-[#5B5CE6]"
+                    ? "border-[#8CFF2F] font-semibold text-zinc-950"
                     : "border-transparent text-zinc-500 hover:text-zinc-800"
                 )}
               >
@@ -3936,7 +3936,7 @@ export default function VisualPageBuilder() {
                       addItemToCanvas(item);
                       if (mobileDrawer === "palette") setMobileDrawer(null);
                     }}
-                    className="flex cursor-grab flex-col items-center justify-center gap-1.5 rounded-md border border-zinc-200 bg-white p-3 text-center transition-all hover:border-[#5B5CE6]/50 hover:bg-indigo-50/30 active:cursor-grabbing"
+                    className="flex cursor-grab flex-col items-center justify-center gap-1.5 rounded-md border border-zinc-200 bg-white p-3 text-center transition-all hover:border-[#8CFF2F] hover:bg-[#8CFF2F]/15 active:cursor-grabbing"
                   >
                     <Icon className="h-4 w-4 text-zinc-600" />
                     <span className="text-[11px] font-medium text-zinc-700">

@@ -57,7 +57,7 @@ const PROFILE_THEMES = [
     description:
       "Open the 3-pane visual page builder to drag elements, edit styles, and design your own layout.",
     frameGradient:
-      "bg-gradient-to-br from-[#5B5CE6] via-violet-500 to-pink-500",
+      "bg-gradient-to-br from-[#8CFF2F] via-emerald-400 to-cyan-400",
     screenshot: "/images/themes/custom.png",
   },
 ];
@@ -122,7 +122,7 @@ export default function ThemePage() {
           {selectedTheme === "custom" && (
             <Link
               href="/theme/builder"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#5B5CE6] px-3 text-xs font-medium text-white shadow-2xs transition-colors hover:bg-[#4D4ED6]"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md bg-[#8CFF2F] px-3 text-xs font-semibold text-zinc-950 shadow-2xs transition-colors hover:bg-[#7CE822]"
             >
               <LayoutGrid className="h-3.5 w-3.5" />
               <span>Open Visual Builder</span>
@@ -160,7 +160,7 @@ export default function ThemePage() {
               }}
               className={`flex cursor-pointer flex-col justify-between gap-3 rounded-xl border bg-zinc-900/70 p-4 text-left transition-all ${
                 active
-                  ? "border-[#5B5CE6] ring-2 ring-[#5B5CE6]/20"
+                  ? "border-[#8CFF2F] ring-2 ring-[#8CFF2F]/20"
                   : "border-zinc-800 hover:border-zinc-300"
               }`}
             >
@@ -168,15 +168,15 @@ export default function ThemePage() {
                 {/* Distinct Drag & Drop customizer preview for "custom", real screenshots for presets */}
                 {theme.id === "custom" ? (
                   <div
-                    className="relative flex h-44 w-full flex-col justify-between overflow-hidden rounded-lg border-2 border-dashed border-[#5B5CE6]/50 bg-[#0B0B10] p-3.5"
+                    className="relative flex h-44 w-full flex-col justify-between overflow-hidden rounded-lg border-2 border-dashed border-[#8CFF2F]/50 bg-[#0B0B10] p-3.5"
                     style={{
                       backgroundImage:
-                        "radial-gradient(rgba(129, 140, 248, 0.16) 1px, transparent 1px)",
+                        "radial-gradient(rgba(140, 255, 47, 0.16) 1px, transparent 1px)",
                       backgroundSize: "14px 14px",
                     }}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#5B5CE6]/40 bg-[#5B5CE6]/15 px-2 py-0.5 text-[10px] font-semibold text-[#818CF8]">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#8CFF2F]/40 bg-[#8CFF2F]/15 px-2 py-0.5 text-[10px] font-semibold text-[#8CFF2F]">
                         <LayoutGrid className="h-3 w-3" />
                         Drag &amp; Drop Canvas
                       </span>
@@ -190,10 +190,10 @@ export default function ThemePage() {
                         <GripVertical className="h-3 w-3 shrink-0 text-zinc-500" />
                         <span>Profile Bio</span>
                       </div>
-                      <div className="flex items-center gap-1.5 rounded-md border border-[#5B5CE6]/60 bg-[#5B5CE6]/15 px-2 py-1.5 text-[11px] font-medium text-white shadow-sm ring-2 ring-[#5B5CE6]/20">
-                        <GripVertical className="h-3 w-3 shrink-0 text-[#818CF8]" />
+                      <div className="flex items-center gap-1.5 rounded-md border border-[#8CFF2F]/60 bg-[#8CFF2F]/15 px-2 py-1.5 text-[11px] font-medium text-white shadow-sm ring-2 ring-[#8CFF2F]/20">
+                        <GripVertical className="h-3 w-3 shrink-0 text-[#8CFF2F]" />
                         <span>Projects Grid</span>
-                        <MousePointerClick className="ml-auto h-3 w-3 shrink-0 text-[#818CF8]" />
+                        <MousePointerClick className="ml-auto h-3 w-3 shrink-0 text-[#8CFF2F]" />
                       </div>
                       <div className="flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-900/95 px-2 py-1.5 text-[11px] font-medium text-zinc-200 shadow-sm">
                         <GripVertical className="h-3 w-3 shrink-0 text-zinc-500" />
@@ -225,7 +225,7 @@ export default function ThemePage() {
                     {theme.name}
                   </span>
                   {active && (
-                    <Badge className="bg-[#5B5CE6] text-[10px] text-white">
+                    <Badge className="bg-[#8CFF2F] text-[10px] font-semibold text-zinc-950">
                       Active
                     </Badge>
                   )}
@@ -237,7 +237,7 @@ export default function ThemePage() {
                 <Link
                   href="/theme/builder"
                   onClick={() => handleSelectTheme("custom")}
-                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-md bg-[#5B5CE6] px-3 text-xs font-medium text-white transition-colors hover:bg-[#4D4ED6]"
+                  className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-md bg-[#8CFF2F] px-3 text-xs font-semibold text-zinc-950 transition-colors hover:bg-[#7CE822]"
                 >
                   <LayoutGrid className="h-3.5 w-3.5" />
                   <span>Open Visual Builder</span>
